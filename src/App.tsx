@@ -15,19 +15,20 @@ import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { AppBootLoader, RouteLoader } from "@/components/loading";
 import { RouteErrorBoundary } from "@/components/loading/RouteErrorBoundary";
 import { useLoadingText } from "@/components/loading/useLoadingText";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import "@/components/loading/loading.css";
 
 const queryClient = new QueryClient();
-const Index = lazy(() => import("./pages/Index"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const Projects = lazy(() => import("./pages/Projects"));
-const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const Graduation = lazy(() => import("./pages/Graduation"));
-const GraduationQuestions = lazy(() => import("./pages/GraduationQuestions"));
-const Gra = lazy(() => import("./pages/Gra"));
+const Index = lazyWithRetry(() => import("./pages/Index"));
+const Blog = lazyWithRetry(() => import("./pages/Blog"));
+const BlogPost = lazyWithRetry(() => import("./pages/BlogPost"));
+const Projects = lazyWithRetry(() => import("./pages/Projects"));
+const About = lazyWithRetry(() => import("./pages/About"));
+const Contact = lazyWithRetry(() => import("./pages/Contact"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
+const Graduation = lazyWithRetry(() => import("./pages/Graduation"));
+const GraduationQuestions = lazyWithRetry(() => import("./pages/GraduationQuestions"));
+const Gra = lazyWithRetry(() => import("./pages/Gra"));
 const LoadingPreview = import.meta.env.DEV ? lazy(() => import("@/components/loading/LoadingPreview")) : null;
 
 const AppRoutes = ({ bootComplete, isGraduationRoute }: { bootComplete: boolean; isGraduationRoute: boolean }) => {
