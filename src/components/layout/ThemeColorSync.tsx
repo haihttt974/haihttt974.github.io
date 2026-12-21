@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 export const ThemeColorSync = () => {
   const { resolvedTheme } = useTheme();
   const { pathname } = useLocation();
-  const isGraduationRoute = pathname === "/graduation" || pathname.startsWith("/graduation/");
+  const isGraduationRoute = pathname === "/graduation" || pathname.startsWith("/graduation/") || pathname.startsWith("/gra/");
 
   useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]');

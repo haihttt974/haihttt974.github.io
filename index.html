@@ -11,7 +11,7 @@
     </style>
     <script>
       try {
-        const graduationRoute = location.pathname === "/graduation" || location.pathname.startsWith("/graduation/");
+        const graduationRoute = location.pathname === "/graduation" || location.pathname.startsWith("/graduation/") || location.pathname.startsWith("/gra/");
         const savedTheme = localStorage.getItem("haiit-theme");
         const dark = !graduationRoute && (
           savedTheme === "dark" ||

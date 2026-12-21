@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { EffectsProvider } from "@/contexts/EffectsContext";
 import { EffectsController } from "@/components/effects/EffectsController";
 import { EffectsRenderer } from "@/components/effects/EffectsRenderer";
@@ -27,6 +27,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Graduation = lazy(() => import("./pages/Graduation"));
 const GraduationQuestions = lazy(() => import("./pages/GraduationQuestions"));
+const Gra = lazy(() => import("./pages/Gra"));
 const LoadingPreview = import.meta.env.DEV ? lazy(() => import("@/components/loading/LoadingPreview")) : null;
 
 const AppRoutes = ({ bootComplete, isGraduationRoute }: { bootComplete: boolean; isGraduationRoute: boolean }) => {
@@ -56,6 +57,8 @@ const AppRoutes = ({ bootComplete, isGraduationRoute }: { bootComplete: boolean;
             <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
             <Route path="/graduation" element={<Graduation />} />
             <Route path="/graduation/questions" element={<GraduationQuestions />} />
+            <Route path="/gra" element={<Navigate to="/graduation" replace />} />
+            <Route path="/gra/:username" element={<Gra />} />
             <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
           </Routes>
         </Suspense>
@@ -66,7 +69,7 @@ const AppRoutes = ({ bootComplete, isGraduationRoute }: { bootComplete: boolean;
 
 export default function App() {
   const location = useLocation();
-  const isGraduationRoute = location.pathname === "/graduation" || location.pathname.startsWith("/graduation/");
+  const isGraduationRoute = location.pathname === "/graduation" || location.pathname.startsWith("/graduation/") || location.pathname.startsWith("/gra/");
   const previewVariant = import.meta.env.DEV ? new URLSearchParams(location.search).get("previewLoader") : null;
   const previewApp = previewVariant === "app";
   const [bootComplete, setBootComplete] = useState(false);
